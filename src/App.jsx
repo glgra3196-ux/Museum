@@ -50,8 +50,10 @@ function App() {
 
   // Tampilkan tombol respawn jika player jatuh terlalu rendah
   useEffect(() => {
-    if (playerPosition.y < -5) {
+    if (playerPosition.y < -10) {
       setShowRespawnButton(true);
+    } else {
+      setShowRespawnButton(false);
     }
   }, [playerPosition.y]);
 
@@ -97,12 +99,12 @@ function App() {
             {/* Axes helper untuk menunjukkan sumbu X, Y, Z */}
             {/* <axesHelper args={[5]} position={[0, 0.05, 0]} /> */}
 
-            <Physics gravity={[0, -9.81, 0]} timeStep='vary'>
+            <Physics gravity={[0, -30, 0]} timeStep='vary'>
               {/* --- PENAMBAHAN COLLIDER UNTUK LANTAI --- */}
               <RigidBody type='fixed'>
                 {/* Collider ini berbentuk balok tipis yang sangat lebar untuk dijadikan lantai. */}
                 {/* Posisinya sedikit di bawah 0 agar permukaan atasnya pas di y=0. */}
-                <CuboidCollider args={[50, 0.1, 50]} position={[0, -0.1, 0]} />
+                <CuboidCollider args={[100, 1, 100]} position={[0, -1, 0]} />
               </RigidBody>
               {/* --- AKHIR PENAMBAHAN --- */}
 

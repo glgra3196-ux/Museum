@@ -192,10 +192,10 @@ export default function PlayerController({
       position={position}
       type='dynamic' // PERBAIKAN: Harus 'dynamic' bukan 'capsule'
       mass={1}
-      friction={0.8}
+      friction={1.2}
       restitution={0}
-      linearDamping={2.5}
-      angularDamping={1.0}
+      linearDamping={4.0}
+      angularDamping={2.0}
       lockRotations={true} // Penting: Agar player tidak jatuh/berputar
       canSleep={false}
     >
