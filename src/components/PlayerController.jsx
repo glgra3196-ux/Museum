@@ -14,6 +14,7 @@ export default function PlayerController({
   speed = 5,
   position = [0, 2, 10],
   controlsEnabled,
+  onPositionChange,
 }) {
   const { camera } = useThree();
   const bodyRef = useRef();
@@ -33,6 +34,21 @@ export default function PlayerController({
   useEffect(() => {
     const handleKey = (e) => {
       const isDown = e.type === 'keydown';
+      // Prevent default untuk menghindari konflik dengan browser
+      if (
+        [
+          'KeyW',
+          'KeyA',
+          'KeyS',
+          'KeyD',
+          'ArrowUp',
+          'ArrowLeft',
+          'ArrowDown',
+          'ArrowRight',
+        ].includes(e.code)
+      ) {
+        e.preventDefault();
+      }
       switch (e.code) {
         case 'KeyW':
         case 'ArrowUp':
@@ -142,12 +158,32 @@ export default function PlayerController({
     // 3. Update posisi kamera (First Person View)
     const playerPosition = bodyRef.current.translation();
 
-    // Set kamera di posisi player dengan offset Y kecil
-    camera.position.set(
-      playerPosition.x,
-      playerPosition.y + 1.5,
-      playerPosition.z
-    );
+    // Optimasi: Update kamera hanya jika posisi berubah signifikan untuk mengurangi jitter
+    const currentPos = camera.position;
+    const newPos = {
+      x: playerPosition.x,
+      y: playerPosition.y + 1.5,
+      z: playerPosition.z,
+    };
+
+    // Threshold kecil untuk menghindari update yang terlalu sering
+    const threshold = 0.01;
+    if (
+      Math.abs(currentPos.x - newPos.x) > threshold ||
+      Math.abs(currentPos.y - newPos.y) > threshold ||
+      Math.abs(currentPos.z - newPos.z) > threshold
+    ) {
+      camera.position.set(newPos.x, newPos.y, newPos.z);
+    }
+
+    // Panggil callback onPositionChange jika ada
+    if (onPositionChange) {
+      onPositionChange({
+        x: playerPosition.x,
+        y: playerPosition.y,
+        z: playerPosition.z,
+      });
+    }
   });
 
   return (

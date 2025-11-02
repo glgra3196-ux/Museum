@@ -34,12 +34,26 @@ function App() {
   const [selectedPainting, setSelectedPainting] = useState(null);
   const [hoverInfo, setHoverInfo] = useState(null);
   const [playerPosition, setPlayerPosition] = useState({ x: 0, y: 0, z: 0 });
+  const [showRespawnButton, setShowRespawnButton] = useState(false);
 
   useEffect(() => {
     fetch('/data/paintings.json')
       .then((res) => res.json())
       .then((data) => setPaintingsData(data));
   }, []);
+
+  // Fungsi respawn player
+  const handleRespawn = () => {
+    setPlayerPosition({ x: 0, y: 5, z: 10 }); // Reset ke posisi spawn awal
+    setShowRespawnButton(false); // Sembunyikan tombol respawn
+  };
+
+  // Tampilkan tombol respawn jika player jatuh terlalu rendah
+  useEffect(() => {
+    if (playerPosition.y < -5) {
+      setShowRespawnButton(true);
+    }
+  }, [playerPosition.y]);
 
   const modelScale = 1;
 
@@ -98,7 +112,11 @@ function App() {
                 <>
                   {/* Player sekarang akan mendarat di collider lantai saat spawn */}
                   <PlayerController
-                    position={[0, 5, 10]}
+                    position={[
+                      playerPosition.x,
+                      playerPosition.y,
+                      playerPosition.z,
+                    ]}
                     speed={5}
                     onPositionChange={setPlayerPosition}
                     // Prop baru untuk menonaktifkan kontrol saat pop-up muncul.
@@ -131,6 +149,40 @@ function App() {
           onClose={() => setSelectedPainting(null)}
         />
         <TooltipCard info={hoverInfo} />
+
+        {/* Tombol Respawn */}
+        {showRespawnButton && (
+          <div
+            style={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              backgroundColor: 'rgba(0, 0, 0, 0.8)',
+              color: 'white',
+              padding: '20px',
+              borderRadius: '10px',
+              textAlign: 'center',
+              zIndex: 1000,
+            }}
+          >
+            <p>Anda terjatuh! Klik untuk respawn.</p>
+            <button
+              onClick={handleRespawn}
+              style={{
+                padding: '10px 20px',
+                backgroundColor: '#007bff',
+                color: 'white',
+                border: 'none',
+                borderRadius: '5px',
+                cursor: 'pointer',
+                fontSize: '16px',
+              }}
+            >
+              Respawn
+            </button>
+          </div>
+        )}
       </div>
     </ErrorBoundary>
   );
