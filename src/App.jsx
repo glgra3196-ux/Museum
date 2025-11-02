@@ -33,7 +33,7 @@ function App() {
   const [paintingsData, setPaintingsData] = useState([]);
   const [selectedPainting, setSelectedPainting] = useState(null);
   const [hoverInfo, setHoverInfo] = useState(null);
-  const [playerPosition, setPlayerPosition] = useState({ x: 0, y: 5, z: 0 });
+  const [playerPosition, setPlayerPosition] = useState({ x: 24.5, y: 44, z: 0 });
   const [showRespawnButton, setShowRespawnButton] = useState(false);
 
   useEffect(() => {
