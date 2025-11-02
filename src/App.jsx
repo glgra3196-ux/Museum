@@ -57,7 +57,7 @@ function App() {
           camera={{ fov: 60, position: [0, 2, 18] }}
           shadows={false}
           gl={{
-            antialias: false,
+            antialias: true,
             toneMapping: ACESFilmicToneMapping,
             outputEncoding: SRGBColorSpace,
           }}
