@@ -1,0 +1,51 @@
+{
+  "visuals": [
+    {
+      "name": "A0",
+      "path": "/models/A0.gltf"
+    },
+    {
+      "name": "A1",
+      "path": "/models/A1.gltf"
+    },
+    {
+      "name": "A2",
+      "path": "/models/A2.gltf"
+    },
+    {
+      "name": "A3",
+      "path": "/models/A3.gltf"
+    },
+    {
+      "name": "A4",
+      "path": "/models/A4.gltf"
+    },
+    {
+      "name": "A5",
+      "path": "/models/A5.gltf"
+    },
+    {
+      "name": "B1",
+      "path": "/models/B1.gltf"
+    },
+    {
+      "name": "B2",
+      "path": "/models/B2.gltf"
+    },
+    {
+      "name": "C1",
+      "path": "/models/C1.glb"
+    },
+    {
+      "name": "C2",
+      "path": "/models/C2.glb"
+    },
+    {
+      "name": "C3",
+      "path": "/models/C3.glb"
+    }
+  ],
+  "collider": {
+    "path": "/models/collider.glb"
+  }
+}

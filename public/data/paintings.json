@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "The Penitent Magdalene",
+    "artist": "Caravaggio",
+    "year": "c. 1597",
+    "imageUrl": "/paintings/Painting01.jpg",
+    "modelUrl": "/painting/Painting01.glb",
+    "description": "lorem ipsum 3"
+  },
+  {
+    "id": 2,
+    "title": "Girl with a Pearl Earring",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1665",
+    "imageUrl": "/paintings/Painting02.jpg",
+    "modelUrl": "/painting/Painting02.glb",
+    "description": "A tronie of a young woman..."
+  },
+  {
+    "id": 3,
+    "title": "The Penitent Magdalene",
+    "artist": "Caravaggio",
+    "year": "c. 1597",
+    "imageUrl": "/paintings/Painting03.jpg",
+    "modelUrl": "/painting/Painting03.glb",
+    "description": "An oil on canvas painting..."
+  },
+  {
+    "id": 4,
+    "title": "The Penitent Magdalene",
+    "artist": "Caravaggio",
+    "year": "c. 1597",
+    "imageUrl": "/paintings/Painting04.jpg",
+    "modelUrl": "/painting/Painting04.glb",
+    "description": "An oil on canvas painting..."
+  }
+]

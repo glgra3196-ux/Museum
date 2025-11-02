@@ -1,0 +1,15 @@
+[{
+  "id": "screen01",
+  "title": "Main Video Screen",
+  "modelUrl": "/models/VideoScreen00.glb",
+  "videoUrl": "/video/videoplayback.webm",
+  "description": "Ini adalah deskripsi untuk video yang sedang diputar di layar."
+},
+{
+  "id": "screen02",
+  "title": "Main Video Screen",
+  "modelUrl": "/models/VideoScreen01.glb",
+  "videoUrl": "/video/videoplayback02.webm",
+  "description": "Ini adalah deskripsi untuk video yang sedang diputar di layar."
+}
+]
