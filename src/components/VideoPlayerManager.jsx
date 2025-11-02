@@ -6,7 +6,7 @@ import VideoPlayer from './VideoPlayer.jsx';
  * 1. Mengambil data video dari file '/data/videos.json'.
  * 2. Me-render satu komponen VideoPlayer untuk setiap item video di dalam JSON.
  */
-export default function VideoPlayerManager() {
+export default function VideoPlayerManager({ setHoverInfo, onVideoClick }) {
   const [videosData, setVideosData] = useState([]);
   const [error, setError] = useState(null);
 
@@ -50,6 +50,9 @@ export default function VideoPlayerManager() {
           key={video.id} // Kunci unik, penting untuk React
           videoSrc={video.videoUrl} // Diambil dari JSON
           modelSrc={video.modelUrl} // Diambil dari JSON
+          data={video}
+          setHoverInfo={setHoverInfo}
+          onVideoClick={onVideoClick}
           // 'meshName' tidak kita set, jadi VideoPlayer akan pakai default (mesh pertama)
 
           // 'position', 'rotation', 'scale' juga tidak kita set.

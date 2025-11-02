@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef, useLayoutEffect } from 'react';
 import { useVideoTexture, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 
@@ -6,7 +6,16 @@ import * as THREE from 'three';
  * Komponen ini memuat model GLTF dan video,
  * lalu menerapkan video sebagai tekstur ke mesh PERTAMA yang ditemukannya.
  */
-export default function VideoPlayer({ videoSrc, modelSrc, ...props }) {
+export default function VideoPlayer({
+  videoSrc,
+  modelSrc,
+  data,
+  setHoverInfo,
+  onVideoClick,
+  ...props
+}) {
+  const videoRef = useRef();
+
   // 1. Muat tekstur video
   const texture = useVideoTexture(videoSrc, {
     autoplay: true,
@@ -58,5 +67,25 @@ export default function VideoPlayer({ videoSrc, modelSrc, ...props }) {
   }, [clonedScene, videoMaterial, modelSrc]);
 
   // 6. Render model yang sudah dimodifikasi
-  return <primitive object={clonedScene} {...props} />;
+  return (
+    <group ref={videoRef}>
+      <primitive
+        object={clonedScene}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          setHoverInfo({ data: data, x: e.clientX, y: e.clientY });
+          document.body.style.cursor = 'pointer';
+        }}
+        onPointerOut={() => {
+          setHoverInfo(null);
+          document.body.style.cursor = 'auto';
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          onVideoClick(data);
+        }}
+        {...props}
+      />
+    </group>
+  );
 }

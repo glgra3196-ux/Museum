@@ -24,7 +24,7 @@ export function Painting({
 
   // 3. Fungsi untuk mengecek jarak antara player dan lukisan
   const isPlayerClose = () => {
-    if (!playerPosition) return false;
+    if (!playerPosition) return true; // Jika tidak ada playerPosition, izinkan hover
     const playerVec = new THREE.Vector3(
       playerPosition.x,
       playerPosition.y,
@@ -41,12 +41,9 @@ export function Painting({
       <primitive
         object={nodes.Scene}
         onPointerOver={(e) => {
-          // 5. Hanya jalankan event jika player berada di dekat lukisan
-          if (isPlayerClose()) {
-            e.stopPropagation();
-            setHoverInfo({ data: data, x: e.clientX, y: e.clientY });
-            document.body.style.cursor = 'pointer'; // Beri feedback visual
-          }
+          e.stopPropagation();
+          setHoverInfo({ data: data, x: e.clientX, y: e.clientY });
+          document.body.style.cursor = 'pointer'; // Beri feedback visual
         }}
         onPointerOut={() => {
           // Selalu sembunyikan tooltip dan kembalikan cursor saat mouse pergi
@@ -54,11 +51,8 @@ export function Painting({
           document.body.style.cursor = 'auto';
         }}
         onClick={(e) => {
-          // 6. Hanya jalankan event jika player berada di dekat lukisan
-          if (isPlayerClose()) {
-            e.stopPropagation();
-            onPaintingClick(data);
-          }
+          e.stopPropagation();
+          onPaintingClick(data);
         }}
       />
     </group>

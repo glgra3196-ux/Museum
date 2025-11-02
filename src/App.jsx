@@ -10,6 +10,7 @@ import ModelCollection from './components/ModelCollection';
 import ErrorBoundary from './components/ErrorBoundary';
 import { PaintingsManager } from './components/PaintingsManager';
 import { PaintingCard } from './components/PaintingCard';
+import { VideoCard } from './components/VideoCard';
 import { TooltipCard } from './components/TooltipCard';
 import PlayerController from './components/PlayerController';
 import VideoPlayerManager from './components/VideoPlayerManager';
@@ -32,6 +33,7 @@ function App() {
 
   const [paintingsData, setPaintingsData] = useState([]);
   const [selectedPainting, setSelectedPainting] = useState(null);
+  const [selectedVideo, setSelectedVideo] = useState(null);
   const [hoverInfo, setHoverInfo] = useState(null);
   const [playerPosition, setPlayerPosition] = useState({ x: 24.5, y: 2, z: -44 });
   const [showRespawnButton, setShowRespawnButton] = useState(false);
@@ -44,7 +46,7 @@ function App() {
 
   // Fungsi respawn player
   const handleRespawn = () => {
-    setPlayerPosition({ x: 0, y: 5, z: 10 }); // Reset ke posisi spawn awal
+    setPlayerPosition({ x: 24.5, y: 2.4, z: 44 }); // Reset ke posisi spawn awal
     setShowRespawnButton(false); // Sembunyikan tombol respawn
   };
 
@@ -123,7 +125,9 @@ function App() {
                     onPositionChange={setPlayerPosition}
                     // Prop baru untuk menonaktifkan kontrol saat pop-up muncul.
                     // Kontrol hanya aktif jika tidak ada lukisan yang dipilih (selectedPainting === null).
-                    controlsEnabled={selectedPainting === null}
+                    controlsEnabled={
+                      selectedPainting === null && selectedVideo === null
+                    }
                   />
 
                   <PaintingsManager
@@ -133,7 +137,10 @@ function App() {
                     playerPosition={playerPosition}
                   />
 
-                  <VideoPlayerManager />
+                  <VideoPlayerManager
+                    setHoverInfo={setHoverInfo}
+                    onVideoClick={setSelectedVideo}
+                  />
                 </>
               )}
             </Physics>
@@ -150,41 +157,13 @@ function App() {
           data={selectedPainting}
           onClose={() => setSelectedPainting(null)}
         />
+        <VideoCard
+          data={selectedVideo}
+          onClose={() => setSelectedVideo(null)}
+        />
         <TooltipCard info={hoverInfo} />
 
         {/* Tombol Respawn */}
-        {showRespawnButton && (
-          <div
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              backgroundColor: 'rgba(0, 0, 0, 0.8)',
-              color: 'white',
-              padding: '20px',
-              borderRadius: '10px',
-              textAlign: 'center',
-              zIndex: 1000,
-            }}
-          >
-            <p>Anda terjatuh! Klik untuk respawn.</p>
-            <button
-              onClick={handleRespawn}
-              style={{
-                padding: '10px 20px',
-                backgroundColor: '#007bff',
-                color: 'white',
-                border: 'none',
-                borderRadius: '5px',
-                cursor: 'pointer',
-                fontSize: '16px',
-              }}
-            >
-              Respawn
-            </button>
-          </div>
-        )}
       </div>
     </ErrorBoundary>
   );

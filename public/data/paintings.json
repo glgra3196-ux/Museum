@@ -6,7 +6,9 @@
     "year": "c. 1597",
     "imageUrl": "/paintings/Painting01.jpg",
     "modelUrl": "/painting/Painting01.glb",
-    "description": "lorem ipsum 3"
+    "description": "lorem ipsum 3",
+    "position": [0, 0, 0],
+    "rotation": [0, 0, 0]
   },
   {
     "id": 2,
@@ -15,7 +17,9 @@
     "year": "c. 1665",
     "imageUrl": "/paintings/Painting02.jpg",
     "modelUrl": "/painting/Painting02.glb",
-    "description": "A tronie of a young woman..."
+    "description": "A tronie of a young woman...",
+    "position": [0, 0, 0],
+    "rotation": [0, 0, 0]
   },
   {
     "id": 3,
@@ -24,7 +28,9 @@
     "year": "c. 1597",
     "imageUrl": "/paintings/Painting03.jpg",
     "modelUrl": "/painting/Painting03.glb",
-    "description": "An oil on canvas painting..."
+    "description": "An oil on canvas painting...",
+    "position": [0, 0, 0],
+    "rotation": [0, 0, 0]
   },
   {
     "id": 4,
@@ -33,6 +39,19 @@
     "year": "c. 1597",
     "imageUrl": "/paintings/Painting04.jpg",
     "modelUrl": "/painting/Painting04.glb",
-    "description": "An oil on canvas painting..."
+    "description": "An oil on canvas painting...",
+    "position": [0, 0, 0],
+    "rotation": [0, 0, 0]
+  },
+  {
+    "id": 5,
+    "title": "The Penitent Magdalene",
+    "artist": "Caravaggio",
+    "year": "c. 1597",
+    "imageUrl": "/paintings/Painting05.jpg",
+    "modelUrl": "/painting/Painting05.glb",
+    "description": "An oil on canvas painting...",
+    "position": [0, 0, 0],
+    "rotation": [0, 0, 0]
   }
 ]
