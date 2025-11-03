@@ -1,15 +1,23 @@
 [{
   "id": "screen01",
-  "title": "Main Video Screen",
+  "title": "Art Of Time",
+  "year":"10 June 2025",
   "modelUrl": "/models/VideoScreen00.glb",
   "videoUrl": "/video/videoplayback.webm",
-  "description": "Ini adalah deskripsi untuk video yang sedang diputar di layar."
+  "thumbnail":"",
+  "medium":"Motion Graphics",
+  "artist":"Hanni",
+  "description": "For drawing and painting pieces will be simple frame mountVideo akan nilis tanggal 27 Juli 3D diharapkan selesai sekitar 8 Agustus 2025 Fokus detail di molding sama seeling aja detail tembok dibikin polos aja galery room material untuk dinding menggunakan concrete finish texture dan lantai bisa menggunakan wood atau marble presentasi dan video mungkin ukuranya akan 120 inch lukisan sekitaran 16-20inc"
 },
 {
   "id": "screen02",
-  "title": "Main Video Screen",
+  "title": "Time To Future",
+  "year":"10 June 2025",
   "modelUrl": "/models/VideoScreen01.glb",
   "videoUrl": "/video/videoplayback02.webm",
-  "description": "Ini adalah deskripsi untuk video yang sedang diputar di layar."
+  "thumbnail":"",
+  "medium":"Peformance Art",
+  "artist":"Minjeong",
+  "description": "For drawing and painting pieces will be simple frame mountVideo akan nilis tanggal 27 Juli 3D diharapkan selesai sekitar 8 Agustus 2025 Fokus detail di molding sama seeling aja detail tembok dibikin polos aja galery room material untuk dinding menggunakan concrete finish texture dan lantai bisa menggunakan wood atau marble presentasi dan video mungkin ukuranya akan 120 inch lukisan sekitaran 16-20inc"
 }
 ]
