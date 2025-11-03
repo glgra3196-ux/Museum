@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Maximize2, X } from 'lucide-react';
 
 // Komponen untuk modal UI 2D
 export function PaintingCard({ data, onClose }) {
@@ -59,26 +60,15 @@ export function PaintingCard({ data, onClose }) {
           {/* Close Button */}
           <button
             onClick={handleClose}
-            className='absolute top-6 right-6 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white border border-gray-300 hover:bg-gray-100 transition-colors'
+            className='absolute top-6 right-6 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white bg-opacity-70 border border-gray-300 hover:bg-white transition-colors'
           >
-            <svg
-              className='h-5 w-5 text-gray-600'
-              fill='none'
-              viewBox='0 0 24 24'
-              stroke='currentColor'
-            >
-              <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth={2}
-                d='M6 18L18 6M6 6l12 12'
-              />
-            </svg>
+            {/* Mengganti SVG dengan ikon Lucide */}
+            <X className='h-5 w-5 text-gray-600' />
           </button>
 
           <div className='flex flex-col md:flex-row'>
             {/* Image Section */}
-            <div className='md:w-5/12 bg-gradient-to-br from-amber-100 to-amber-50 p-8 flex items-center justify-center'>
+            <div className='md:w-5/12 bg-gradient-to-br from-amber-100 to-amber-50 p-2 flex items-center justify-center'>
               <div className='w-full max-w-sm'>
                 <img
                   src={data.imageUrl}
