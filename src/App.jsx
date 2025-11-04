@@ -11,9 +11,11 @@ import ErrorBoundary from './components/ErrorBoundary';
 import { PaintingsManager } from './components/PaintingsManager';
 import { PaintingCard } from './components/PaintingCard';
 import { VideoCard } from './components/VideoCard';
+import SlideCard from './components/SlideCard';
 import { TooltipCard } from './components/TooltipCard';
 import PlayerController from './components/PlayerController';
 import VideoPlayerManager from './components/VideoPlayerManager';
+import SlideShowManager from './components/SlideShowManager';
 
 function LoadingManager({ setProgress, setReady }) {
   const { progress } = useProgress();
@@ -34,8 +36,13 @@ function App() {
   const [paintingsData, setPaintingsData] = useState([]);
   const [selectedPainting, setSelectedPainting] = useState(null);
   const [selectedVideo, setSelectedVideo] = useState(null);
+  const [selectedSlide, setSelectedSlide] = useState(null);
   const [hoverInfo, setHoverInfo] = useState(null);
-  const [playerPosition, setPlayerPosition] = useState({ x: 24.5, y: 2, z: -44 });
+  const [playerPosition, setPlayerPosition] = useState({
+    x: 24.5,
+    y: 2,
+    z: -44,
+  });
   const [showRespawnButton, setShowRespawnButton] = useState(false);
 
   useEffect(() => {
@@ -126,7 +133,9 @@ function App() {
                     // Prop baru untuk menonaktifkan kontrol saat pop-up muncul.
                     // Kontrol hanya aktif jika tidak ada lukisan yang dipilih (selectedPainting === null).
                     controlsEnabled={
-                      selectedPainting === null && selectedVideo === null
+                      selectedPainting === null &&
+                      selectedVideo === null &&
+                      selectedSlide === null
                     }
                   />
 
@@ -140,6 +149,11 @@ function App() {
                   <VideoPlayerManager
                     setHoverInfo={setHoverInfo}
                     onVideoClick={setSelectedVideo}
+                  />
+
+                  <SlideShowManager
+                    setHoverInfo={setHoverInfo}
+                    onSlideClick={setSelectedSlide}
                   />
                 </>
               )}
@@ -160,6 +174,59 @@ function App() {
         <VideoCard
           data={selectedVideo}
           onClose={() => setSelectedVideo(null)}
+        />
+        <SlideCard
+          data={selectedSlide}
+          currentIndex={selectedSlide ? selectedSlide.currentIndex || 0 : null}
+          onClose={() => setSelectedSlide(null)}
+          onNext={() => {
+            console.log('onNext called, current selectedSlide:', selectedSlide);
+            if (selectedSlide && selectedSlide.projects) {
+              const currentIdx = selectedSlide.currentIndex || 0;
+              const nextIndex = currentIdx + 1;
+              console.log(
+                'Next index would be:',
+                nextIndex,
+                'total projects:',
+                selectedSlide.projects.length
+              );
+              if (nextIndex < selectedSlide.projects.length) {
+                const newSlide = { ...selectedSlide, currentIndex: nextIndex };
+                console.log('Setting new selectedSlide:', newSlide);
+                setSelectedSlide(newSlide);
+              } else {
+                // Jika sudah di akhir, kembali ke awal (loop)
+                const newSlide = { ...selectedSlide, currentIndex: 0 };
+                console.log('Looping back to start:', newSlide);
+                setSelectedSlide(newSlide);
+              }
+            }
+          }}
+          onPrevious={() => {
+            console.log(
+              'onPrevious called, current selectedSlide:',
+              selectedSlide
+            );
+            if (selectedSlide && selectedSlide.projects) {
+              const currentIdx = selectedSlide.currentIndex || 0;
+              const prevIndex = currentIdx - 1;
+              console.log('Previous index would be:', prevIndex);
+              if (prevIndex >= 0) {
+                const newSlide = { ...selectedSlide, currentIndex: prevIndex };
+                console.log('Setting new selectedSlide:', newSlide);
+                setSelectedSlide(newSlide);
+              } else {
+                // Jika sudah di awal, ke akhir (loop)
+                const newSlide = {
+                  ...selectedSlide,
+                  currentIndex: selectedSlide.projects.length - 1,
+                };
+                console.log('Looping to end:', newSlide);
+                setSelectedSlide(newSlide);
+              }
+            }
+          }}
+          isModalMode={true} // Tambahkan prop untuk menandai bahwa ini modal mode
         />
         <TooltipCard info={hoverInfo} />
 

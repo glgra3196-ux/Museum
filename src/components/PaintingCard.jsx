@@ -73,7 +73,7 @@ export function PaintingCard({ data, onClose }) {
                 <img
                   src={data.imageUrl}
                   alt={data.title}
-                  className='w-full h-auto rounded-lg shadow-lg object-cover'
+                  className='w-full h-auto rounded-2xl shadow-lg object-cover'
                 />
               </div>
             </div>

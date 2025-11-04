@@ -1,11 +1,11 @@
-# TODO: Add Hover Tooltips for Video Players
-
-## Steps to Complete:
-
-- [x] Add hover and click interactions to VideoPlayer.jsx similar to Painting.jsx.
-- [x] Update VideoPlayerManager.jsx to pass setHoverInfo and onVideoClick props.
-- [x] Update App.jsx to handle video hover info and video selection.
-- [x] Create a VideoCard component for displaying video details on click.
-- [x] Integrate VideoCard into App.jsx
-- [x] Update controls to disable when video is selected
-- [x] Verify videos.json has description fields (already present)
+- [x] Disable maximize function in SlideCard.jsx by removing the maximize button and related code
+- [x] Remove text content from SlideCard modal and make the image the main content
+- [x] Adjust modal size to follow the slideshow image dimensions
+- [x] Change image display to object-contain for full image visibility
+- [x] Remove close button from modal card
+- [ ] Implement 3D carousel effect for slides
+- [x] Disable autoplay in modal slideshow
+- [x] Add drag interactions: left grab for next slide, right grab for previous
+- [x] Change cursor to grab on hover over modal card
+- [x] Add smooth transitions between slides in SlideCard.jsx
+- [x] Add close button outside the modal in SlideCard.jsx

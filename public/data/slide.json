@@ -1,0 +1,33 @@
+[{
+"id":"sld01",
+"modelurl":"models/SlideShow.glb",
+"artist":"Alejandro delpiero",
+"year":"05 Oktober 2023",
+"slides":[
+    { "id": "slide01","slideurl":"/Slides/Slide01/slide1_1.webp"},
+    { "id": "slide02","slideurl":"/Slides/Slide01/slide1_2.webp"},
+    { "id": "slide03","slideurl":"/Slides/Slide01/slide1_3.webp"},
+    { "id": "slide04","slideurl":"/Slides/Slide01/slide1_4.webp"},
+    { "id": "slide05","slideurl":"/Slides/Slide01/slide1_5.webp"},
+    { "id": "slide06","slideurl":"/Slides/Slide01/slide1_6.webp"},
+    { "id": "slide07","slideurl":"/Slides/Slide01/slide1_7.webp"},
+    { "id": "slide08","slideurl":"/Slides/Slide01/slide1_8.webp"}
+]
+},
+{
+"id":"sld02",
+"modelurl":"models/SlideShow02.glb",
+"artist":"Alejandro delpiero",
+"year":"05 Oktober 2023",
+"slides":[
+    { "id": "slide01","slideurl":"/Slides/Slide02/slide2_1.webp"},
+    { "id": "slide02","slideurl":"/Slides/Slide02/slide2_2.webp"},
+    { "id": "slide03","slideurl":"/Slides/Slide02/slide2_3.webp"},
+    { "id": "slide04","slideurl":"/Slides/Slide02/slide2_4.webp"},
+    { "id": "slide05","slideurl":"/Slides/Slide02/slide2_5.webp"},
+    { "id": "slide06","slideurl":"/Slides/Slide02/slide2_6.webp"},
+    { "id": "slide07","slideurl":"/Slides/Slide02/slide2_7.webp"},
+    { "id": "slide08","slideurl":"/Slides/Slide02/slide2_8.webp"}
+]
+}]
+
