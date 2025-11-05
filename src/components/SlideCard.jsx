@@ -22,8 +22,8 @@ function CarouselCard({ project, isActive }) {
         setTimeout(() => {
           setCurrentSlideIndex(newIndex);
           setIsTransitioning(false);
-        }, 500); // Durasi fade
-      }, 2000); // Ganti slide setiap 2 detik
+        }, 250); // Durasi fade
+      }, 5000); // Ganti slide setiap 2 detik
     } else {
       // Jika card tidak aktif atau dalam modal mode, reset ke slide pertama
       setCurrentSlideIndex(0);
@@ -40,7 +40,7 @@ function CarouselCard({ project, isActive }) {
   return (
     <div
       className={`relative w-full h-full rounded-3xl shadow-2xl overflow-hidden transition-all duration-300 ${
-        isActive ? 'opacity-100' : 'opacity-80 blur-sm'
+        isActive ? 'opacity-100' : ' blur-sm'
       }`}
     >
       {/* Container untuk gambar (agar fade transisinya rapi) */}
@@ -168,11 +168,11 @@ function CarouselModal({
       {/* Tombol Close */}
       <button
         onClick={handleClose}
-        className={`absolute top-6 right-6 z-50 w-8 h-8 flex items-center justify-center rounded-full bg-white bg-opacity-70 border border-gray-300 hover:bg-white transition-all duration-${transitionDuration} ${
+        className={`absolute top-6 right-6 z-10 w-8 h-8 flex items-center justify-center rounded-full backdrop-blur-xl bg-white bg-opacity-20 border border-gray-200 hover:bg-white transition-colors transition-all duration-${transitionDuration} ${
           isVisible ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        <X className='h-5 w-5 text-gray-600' />
+        <X className='h-5 w-5 text-gray-200' />
       </button>
 
       {/* Panggung Carousel 3D */}
@@ -210,7 +210,7 @@ function CarouselModal({
 
             const style = {
               transform: transform,
-              transition: 'transform 0.4s ease-out',
+              transition: 'transform 0.2s ease-out',
               position: 'absolute',
               top: 0,
               left: 0,

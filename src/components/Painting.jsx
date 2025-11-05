@@ -2,7 +2,7 @@ import { useRef, useLayoutEffect, useState, useMemo } from 'react';
 import { useGLTF, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 
-const INTERACTION_DISTANCE_LIMIT = 10;
+const INTERACTION_DISTANCE_LIMIT = 100;
 
 export function Painting({
   data,
