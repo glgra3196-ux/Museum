@@ -6,6 +6,7 @@ import { ACESFilmicToneMapping, SRGBColorSpace } from 'three';
 
 // Import komponen-komponen aplikasi Anda
 import { LoadingScreen } from './components/LoadingScreen';
+import { AssetLoader } from './components/AssetLoader';
 import ModelCollection from './components/ModelCollection';
 import ErrorBoundary from './components/ErrorBoundary';
 import { PaintingsManager } from './components/PaintingsManager';
@@ -18,14 +19,28 @@ import VideoPlayerManager from './components/VideoPlayerManager';
 import SlideShowManager from './components/SlideShowManager';
 
 function LoadingManager({ setProgress, setReady }) {
-  const { progress } = useProgress();
+  const { progress, loaded, total } = useProgress();
+  const [maxProgress, setMaxProgress] = useState(0);
+  const [assetProgress, setAssetProgress] = useState(0);
+
   useEffect(() => {
-    setProgress(progress);
-    if (progress >= 100) {
+    // Prevent progress from going backwards - keep the highest value reached
+    const stableProgress = Math.max(progress, maxProgress);
+    setMaxProgress(stableProgress);
+
+    // Combine model loading progress with asset loading progress
+    const combinedProgress = Math.min(
+      (stableProgress + assetProgress) / 2,
+      100
+    );
+    setProgress(combinedProgress);
+
+    if (combinedProgress >= 100) {
       setTimeout(() => setReady(true), 500);
     }
-  }, [progress, setProgress, setReady]);
-  return null;
+  }, [progress, maxProgress, assetProgress, setProgress, setReady]);
+
+  return <AssetLoader onProgressUpdate={setAssetProgress} />;
 }
 
 function App() {
@@ -180,40 +195,25 @@ function App() {
           currentIndex={selectedSlide ? selectedSlide.currentIndex || 0 : null}
           onClose={() => setSelectedSlide(null)}
           onNext={() => {
-            console.log('onNext called, current selectedSlide:', selectedSlide);
             if (selectedSlide && selectedSlide.projects) {
               const currentIdx = selectedSlide.currentIndex || 0;
               const nextIndex = currentIdx + 1;
-              console.log(
-                'Next index would be:',
-                nextIndex,
-                'total projects:',
-                selectedSlide.projects.length
-              );
               if (nextIndex < selectedSlide.projects.length) {
                 const newSlide = { ...selectedSlide, currentIndex: nextIndex };
-                console.log('Setting new selectedSlide:', newSlide);
                 setSelectedSlide(newSlide);
               } else {
                 // Jika sudah di akhir, kembali ke awal (loop)
                 const newSlide = { ...selectedSlide, currentIndex: 0 };
-                console.log('Looping back to start:', newSlide);
                 setSelectedSlide(newSlide);
               }
             }
           }}
           onPrevious={() => {
-            console.log(
-              'onPrevious called, current selectedSlide:',
-              selectedSlide
-            );
             if (selectedSlide && selectedSlide.projects) {
               const currentIdx = selectedSlide.currentIndex || 0;
               const prevIndex = currentIdx - 1;
-              console.log('Previous index would be:', prevIndex);
               if (prevIndex >= 0) {
                 const newSlide = { ...selectedSlide, currentIndex: prevIndex };
-                console.log('Setting new selectedSlide:', newSlide);
                 setSelectedSlide(newSlide);
               } else {
                 // Jika sudah di awal, ke akhir (loop)
@@ -221,7 +221,6 @@ function App() {
                   ...selectedSlide,
                   currentIndex: selectedSlide.projects.length - 1,
                 };
-                console.log('Looping to end:', newSlide);
                 setSelectedSlide(newSlide);
               }
             }

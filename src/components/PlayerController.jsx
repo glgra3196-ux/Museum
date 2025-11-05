@@ -1,11 +1,8 @@
-// src/components/PlayerController.jsx
-
 import { useRef, useEffect } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { RigidBody, CapsuleCollider } from '@react-three/rapier';
 import * as THREE from 'three';
 
-// Vektor untuk pergerakan
 const direction = new THREE.Vector3();
 const frontVector = new THREE.Vector3();
 const sideVector = new THREE.Vector3();
@@ -19,22 +16,14 @@ export default function PlayerController({
   const { camera } = useThree();
   const bodyRef = useRef();
   const hasInitialized = useRef(false);
-
-  // Ref untuk menyimpan rotasi kamera
   const cameraEuler = useRef(new THREE.Euler(0, 0, 0, 'YXZ'));
   const sensitivity = 0.002;
-
-  // Ref untuk melacak apakah mouse sedang di-drag
   const isDragging = useRef(false);
-
-  // State keyboard
   const keys = useRef({ w: false, a: false, s: false, d: false });
 
-  // --- LOGIKA INPUT KEYBOARD & MOUSE ---
   useEffect(() => {
     const handleKey = (e) => {
       const isDown = e.type === 'keydown';
-      // Prevent default untuk menghindari konflik dengan browser
       if (
         [
           'KeyW',
@@ -71,11 +60,8 @@ export default function PlayerController({
 
     const handleMouseMove = (e) => {
       if (isDragging.current) {
-        const { movementX, movementY } = e;
-        cameraEuler.current.y -= movementX * sensitivity;
-        cameraEuler.current.x -= movementY * sensitivity;
-
-        // Batasi rotasi vertikal
+        cameraEuler.current.y -= e.movementX * sensitivity;
+        cameraEuler.current.x -= e.movementY * sensitivity;
         cameraEuler.current.x = Math.max(
           -Math.PI / 2,
           Math.min(Math.PI / 2, cameraEuler.current.x)
@@ -84,15 +70,10 @@ export default function PlayerController({
     };
 
     const handleMouseDown = (e) => {
-      if (e.button === 0) {
-        isDragging.current = true;
-      }
+      if (e.button === 0) isDragging.current = true;
     };
-
     const handleMouseUp = (e) => {
-      if (e.button === 0) {
-        isDragging.current = false;
-      }
+      if (e.button === 0) isDragging.current = false;
     };
 
     document.addEventListener('keydown', handleKey);
@@ -110,11 +91,9 @@ export default function PlayerController({
     };
   }, []);
 
-  // --- FRAME LOOP UTAMA ---
   useFrame(() => {
     if (!bodyRef.current) return;
 
-    // Inisialisasi posisi awal
     if (!hasInitialized.current) {
       bodyRef.current.setTranslation(
         { x: position[0], y: position[1], z: position[2] },
@@ -124,41 +103,29 @@ export default function PlayerController({
     }
 
     if (!controlsEnabled) {
-      // Menghentikan pergerakan player
       bodyRef.current.setLinvel({ x: 0, y: 0, z: 0 }, true);
-      return; // Langsung keluar dari loop
+      return;
     }
 
-    // 1. Terapkan rotasi dari mouse ke kamera
     camera.quaternion.setFromEuler(cameraEuler.current);
+    camera.updateMatrixWorld();
 
-    // 2. Logika Pergerakan Player
     const vel = bodyRef.current.linvel();
-
-    // PERBAIKAN: Arah front/back yang benar
-    // W (forward) = nilai negatif, S (backward) = nilai positif
     frontVector.set(0, 0, (keys.current.s ? 1 : 0) - (keys.current.w ? 1 : 0));
-
-    // A (left) = nilai positif, D (right) = nilai negatif
     sideVector.set((keys.current.a ? 1 : 0) - (keys.current.d ? 1 : 0), 0, 0);
 
-    // Gabungkan vektor gerakan
     direction
       .subVectors(frontVector, sideVector)
       .normalize()
       .multiplyScalar(speed)
-      .applyEuler(new THREE.Euler(0, cameraEuler.current.y, 0)); // Hanya rotasi Y
+      .applyEuler(new THREE.Euler(0, cameraEuler.current.y, 0));
 
-    // Set velocity dengan physics body
     bodyRef.current.setLinvel(
       { x: direction.x, y: vel.y, z: direction.z },
       true
     );
 
-    // 3. Update posisi kamera (First Person View)
     const playerPosition = bodyRef.current.translation();
-
-    // Optimasi: Update kamera hanya jika posisi berubah signifikan untuk mengurangi jitter
     const currentPos = camera.position;
     const newPos = {
       x: playerPosition.x,
@@ -166,7 +133,6 @@ export default function PlayerController({
       z: playerPosition.z,
     };
 
-    // Threshold kecil untuk menghindari update yang terlalu sering
     const threshold = 0.01;
     if (
       Math.abs(currentPos.x - newPos.x) > threshold ||
@@ -176,7 +142,6 @@ export default function PlayerController({
       camera.position.set(newPos.x, newPos.y, newPos.z);
     }
 
-    // Panggil callback onPositionChange jika ada
     if (onPositionChange) {
       onPositionChange({
         x: playerPosition.x,
@@ -190,16 +155,15 @@ export default function PlayerController({
     <RigidBody
       ref={bodyRef}
       position={position}
-      type='dynamic' // PERBAIKAN: Harus 'dynamic' bukan 'capsule'
+      type='dynamic'
       mass={1}
       friction={1.2}
       restitution={0}
       linearDamping={4.0}
       angularDamping={2.0}
-      lockRotations={true} // Penting: Agar player tidak jatuh/berputar
+      lockRotations
       canSleep={false}
     >
-      {/* PERBAIKAN: args untuk CapsuleCollider = [halfHeight, radius] */}
       <CapsuleCollider args={[0.5, 0.3]} />
     </RigidBody>
   );

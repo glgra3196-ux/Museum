@@ -1,30 +1,48 @@
-import { useRef, useLayoutEffect } from 'react';
-import { useGLTF } from '@react-three/drei';
+import { useRef, useLayoutEffect, useState, useMemo } from 'react';
+import { useGLTF, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 
-// Atur jarak maksimal untuk hover dan klik di sini (dalam meter)
-const INTERACTION_DISTANCE_LIMIT = 1;
+const INTERACTION_DISTANCE_LIMIT = 10;
 
 export function Painting({
   data,
   onPaintingClick,
   setHoverInfo,
-  playerPosition, // 1. Terima prop baru: posisi player
+  playerPosition,
 }) {
-  const { nodes } = useGLTF(data.modelUrl);
+  const { scene } = useGLTF(data.modelUrl);
+  const texture = useTexture(data.imageUrl);
   const paintingRef = useRef();
   const paintingWorldPosition = useRef(new THREE.Vector3());
+  const [isHovered, setIsHovered] = useState(false);
 
-  // 2. Hook ini akan mengambil posisi 3D dari lukisan saat pertama kali dimuat
+  const clonedScene = useMemo(() => scene.clone(), [scene]);
+
+  const paintingMaterial = useMemo(() => {
+    texture.flipY = false;
+    return new THREE.MeshStandardMaterial({
+      map: texture,
+      emissive: new THREE.Color(0xffffff),
+      emissiveMap: texture,
+      emissiveIntensity: isHovered ? 1 : 0.5,
+    });
+  }, [texture, isHovered]);
+
+  useMemo(() => {
+    if (!clonedScene || !paintingMaterial) return;
+    clonedScene.traverse((child) => {
+      if (child.isMesh) child.material = paintingMaterial;
+    });
+  }, [clonedScene, paintingMaterial]);
+
   useLayoutEffect(() => {
     if (paintingRef.current) {
       paintingRef.current.getWorldPosition(paintingWorldPosition.current);
     }
   }, []);
 
-  // 3. Fungsi untuk mengecek jarak antara player dan lukisan
   const isPlayerClose = () => {
-    if (!playerPosition) return true; // Jika tidak ada playerPosition, izinkan hover
+    if (!playerPosition) return false;
     const playerVec = new THREE.Vector3(
       playerPosition.x,
       playerPosition.y,
@@ -34,25 +52,32 @@ export function Painting({
     return distance <= INTERACTION_DISTANCE_LIMIT;
   };
 
+  useLayoutEffect(() => {
+    if (paintingRef.current) {
+      paintingRef.current.getWorldPosition(paintingWorldPosition.current);
+    }
+  }, [playerPosition]);
+
   return (
-    // 4. PENTING: Grup ini harus memiliki ref, position, dan rotation
-    // agar kita bisa mendapatkan posisi lukisan yang akurat di dunia 3D.
     <group ref={paintingRef} position={data.position} rotation={data.rotation}>
       <primitive
-        object={nodes.Scene}
+        object={clonedScene}
         onPointerOver={(e) => {
           e.stopPropagation();
-          setHoverInfo({ data: data, x: e.clientX, y: e.clientY });
-          document.body.style.cursor = 'pointer'; // Beri feedback visual
+          if (isPlayerClose()) {
+            setIsHovered(true);
+            setHoverInfo({ data, x: e.clientX, y: e.clientY });
+            document.body.style.cursor = 'pointer';
+          }
         }}
         onPointerOut={() => {
-          // Selalu sembunyikan tooltip dan kembalikan cursor saat mouse pergi
+          setIsHovered(false);
           setHoverInfo(null);
           document.body.style.cursor = 'auto';
         }}
         onClick={(e) => {
           e.stopPropagation();
-          onPaintingClick(data);
+          if (isPlayerClose()) onPaintingClick(data);
         }}
       />
     </group>

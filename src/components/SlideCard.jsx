@@ -3,13 +3,10 @@ import { X } from 'lucide-react';
 
 // Komponen untuk modal UI 2D slideshow
 function CarouselCard({ project, isActive }) {
-  console.log('CarouselCard received project:', project);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [nextSlideIndex, setNextSlideIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const slides = project.slides || [];
-
-  console.log('CarouselCard slides:', slides);
 
   // Efek untuk AUTOPLAY slideshow HANYA jika card sedang aktif DAN bukan dalam modal mode
   useEffect(() => {
@@ -40,8 +37,6 @@ function CarouselCard({ project, isActive }) {
   const currentSlide = slides[currentSlideIndex];
   const nextSlide = slides[nextSlideIndex];
 
-  console.log('Current slide:', currentSlide, 'at index:', currentSlideIndex);
-
   return (
     <div
       className={`relative w-full h-full rounded-3xl shadow-2xl overflow-hidden transition-all duration-300 ${
@@ -58,12 +53,7 @@ function CarouselCard({ project, isActive }) {
             isTransitioning ? 'opacity-0' : 'opacity-100'
           }`}
           draggable={false}
-          onLoad={() =>
-            console.log('Image loaded successfully:', currentSlide?.slideurl)
-          }
           onError={(e) => {
-            console.log('Image load error for:', currentSlide?.slideurl);
-            console.log('Full currentSlide object:', currentSlide);
             e.target.onerror = null;
             e.target.src =
               'https://placehold.co/960x540/CCCCCC/AAAAAA?text=Error';
@@ -77,7 +67,6 @@ function CarouselCard({ project, isActive }) {
             className='absolute inset-0 w-full h-full object-cover select-none opacity-100' // Muncul saat transisi
             draggable={false}
             onError={(e) => {
-              console.log('Next image load error for:', nextSlide?.slideurl);
               e.target.onerror = null;
               e.target.src =
                 'https://placehold.co/960x540/CCCCCC/AAAAAA?text=Error';
@@ -98,13 +87,6 @@ function CarouselModal({
   onPrevious,
   isModalMode = false,
 }) {
-  console.log('CarouselModal props:', {
-    data,
-    currentIndex,
-    onClose,
-    onNext,
-    onPrevious,
-  });
   const [isVisible, setIsVisible] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
@@ -145,16 +127,12 @@ function CarouselModal({
     if (!isDragging) return;
     setIsDragging(false);
 
-    console.log('Drag ended with delta:', dragDelta);
-
     // --- LOGIKA DIBALIK (sesuai permintaan terakhir) ---
     if (dragDelta > dragThreshold) {
       // Drag Kanan (positif) -> Pindah ke Sebelumnya
-      console.log('Calling onPrevious');
       onPrevious();
     } else if (dragDelta < -dragThreshold) {
       // Drag Kiri (negatif) -> Pindah ke Berikutnya
-      console.log('Calling onNext');
       onNext();
     }
 
@@ -162,11 +140,6 @@ function CarouselModal({
   };
 
   if (currentIndex === null || !data || !data.projects) {
-    console.log('CarouselModal not rendering:', {
-      currentIndex,
-      data: !!data,
-      projects: data?.projects,
-    });
     return null;
   }
 
@@ -218,9 +191,8 @@ function CarouselModal({
           }}
         >
           {data.projects.map((project, index) => {
-            // *** BERUBAH: Iterasi 'data.projects' ***
             const offset = index - currentIndex;
-            const total = data.projects.length; // *** BERUBAH: 'data.projects.length' ***
+            const total = data.projects.length;
 
             let displayOffset = offset;
             // Logika untuk putaran tak terbatas (looping)
@@ -252,13 +224,10 @@ function CarouselModal({
 
             return (
               <div style={style} key={project.id}>
-                {' '}
-                {/* *** BERUBAH: 'project.id' *** */}
                 <CarouselCard
                   project={{ ...project, isModalMode }}
                   isActive={isCurrent}
-                />{' '}
-                {/* *** BERUBAH: 'project={project}' *** */}
+                />
               </div>
             );
           })}

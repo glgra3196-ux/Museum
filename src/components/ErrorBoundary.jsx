@@ -1,42 +1,25 @@
-// components/ErrorBoundary.js
 import React from 'react';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
-    this.state = {
-      hasError: false,
-      error: null,
-      errorInfo: null,
-    };
+    this.state = { hasError: false, error: null, errorInfo: null };
   }
 
   static getDerivedStateFromError(error) {
-    // Update state agar render berikutnya menampilkan UI fallback
     return { hasError: true };
   }
 
   componentDidCatch(error, errorInfo) {
-    // Log error untuk debugging
-    console.error('ErrorBoundary caught an error:', error, errorInfo);
-    this.setState({
-      error: error,
-      errorInfo: errorInfo,
-    });
+    console.error('ErrorBoundary:', error, errorInfo);
+    this.setState({ error, errorInfo });
   }
 
   render() {
     if (this.state.hasError) {
-      // --- UI Fallback dengan Tailwind CSS ---
       return (
-        <div
-          className='fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4'
-          aria-modal='true'
-          role='dialog'
-        >
-          {/* Kartu Modal Utama: Padding (p-8) DIHAPUS dari sini */}
+        <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4'>
           <div className='w-full max-w-2xl overflow-hidden rounded-2xl bg-slate-800 shadow-2xl ring-1 ring-white/10'>
-            {/* Dibuat div baru untuk membungkus KONTEN dengan padding p-8 */}
             <header className='flex flex-col items-center border-b border-slate-700 pb-4 pt-8 px-8'>
               <div className='mx-auto flex size-20 shrink-0 items-center justify-center rounded-full bg-red-500/10'>
                 <svg
@@ -44,7 +27,6 @@ class ErrorBoundary extends React.Component {
                   fill='none'
                   stroke='currentColor'
                   strokeWidth='1.5'
-                  aria-hidden='true'
                   className='size-12 text-red-400'
                 >
                   <path
@@ -54,7 +36,6 @@ class ErrorBoundary extends React.Component {
                   />
                 </svg>
               </div>
-
               <div className='mt-4 text-center'>
                 <h1 className='text-2xl font-bold text-red-500'>
                   Application Error
@@ -72,7 +53,7 @@ class ErrorBoundary extends React.Component {
                     Error Details:
                   </h3>
                   <pre className='mb-4 whitespace-pre-wrap break-words rounded-md bg-slate-700/50 p-3 text-xs text-red-300'>
-                    {this.state.error && this.state.error.toString()}
+                    {this.state.error?.toString()}
                   </pre>
                 </div>
                 <div>
@@ -80,15 +61,12 @@ class ErrorBoundary extends React.Component {
                     Component Stack:
                   </h3>
                   <pre className='whitespace-pre-wrap break-words text-xs text-slate-400'>
-                    {this.state.errorInfo
-                      ? this.state.errorInfo.componentStack
-                      : 'No stack trace available.'}
+                    {this.state.errorInfo?.componentStack ||
+                      'No stack trace available.'}
                   </pre>
                 </div>
               </div>
             </div>
-
-            {/* Footer sekarang berada di luar div berpadding, sehingga bisa full-width */}
             <footer className='flex gap-3 border-t border-slate-700 bg-slate-900/50 p-6'>
               <button
                 onClick={() => window.location.reload()}
@@ -101,8 +79,6 @@ class ErrorBoundary extends React.Component {
         </div>
       );
     }
-
-    // Jika tidak ada error, render children seperti biasa
     return this.props.children;
   }
 }

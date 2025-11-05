@@ -49,8 +49,15 @@ export default function SlideShowManager({ setHoverInfo, onSlideClick }) {
         artist: slideItem.artist,
         year: slideItem.year,
         slides: slideItem.slides,
-        projects: [slideItem], // Pass only this specific slideshow for modal viewing
-        currentIndex: 0, // Always show this slideshow as the current one
+        projects: slideItem.slides.map((slide, slideIndex) => ({
+          id: slide.id,
+          slides: [slide], // Each slide becomes a separate project with single slide
+          slideurl: slide.slideurl,
+          title: `Slide ${slideIndex + 1}`,
+          artist: slideItem.artist,
+          year: slideItem.year,
+        })), // Pass all slides as separate projects for modal carousel
+        currentIndex: 0, // Start with first slide
       }}
       setHoverInfo={setHoverInfo}
       onSlideClick={onSlideClick}
