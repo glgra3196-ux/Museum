@@ -64,11 +64,9 @@ export function Painting({
         object={clonedScene}
         onPointerOver={(e) => {
           e.stopPropagation();
-          if (isPlayerClose()) {
-            setIsHovered(true);
-            setHoverInfo({ data, x: e.clientX, y: e.clientY });
-            document.body.style.cursor = 'pointer';
-          }
+          setIsHovered(true);
+          setHoverInfo({ data, x: e.clientX, y: e.clientY });
+          document.body.style.cursor = 'pointer';
         }}
         onPointerOut={() => {
           setIsHovered(false);
