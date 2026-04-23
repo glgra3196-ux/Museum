@@ -2,35 +2,35 @@
   "visuals": [
     {
       "name": "A0",
-      "path": "/models/A0.gltf"
+      "path": "/models/A0.glb"
     },
     {
       "name": "A1",
-      "path": "/models/A1.gltf"
+      "path": "/models/A1.glb"
     },
     {
       "name": "A2",
-      "path": "/models/A2.gltf"
+      "path": "/models/A2.glb"
     },
     {
       "name": "A3",
-      "path": "/models/A3.gltf"
+      "path": "/models/A3.glb"
     },
     {
       "name": "A4",
-      "path": "/models/A4.gltf"
+      "path": "/models/A4.glb"
     },
     {
       "name": "A5",
-      "path": "/models/A5.gltf"
+      "path": "/models/A5.glb"
     },
     {
       "name": "B1",
-      "path": "/models/B1.gltf"
+      "path": "/models/B1.glb"
     },
     {
       "name": "B2",
-      "path": "/models/B2.gltf"
+      "path": "/models/B2.glb"
     },
     {
       "name": "C1",

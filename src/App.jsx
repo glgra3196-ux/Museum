@@ -229,7 +229,6 @@ function App() {
         />
         <TooltipCard info={hoverInfo} />
 
-        {/* Tombol Respawn */}
       </div>
     </ErrorBoundary>
   );
