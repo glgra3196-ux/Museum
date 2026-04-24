@@ -58,5 +58,17 @@
     "description": "For drawing and painting pieces will be simple frame mountVideo akan nilis tanggal 27 Juli 3D diharapkan selesai sekitar 8 Agustus 2025 Fokus detail di molding sama seeling aja detail tembok dibikin polos aja galery room material untuk dinding menggunakan concrete finish texture dan lantai bisa menggunakan wood atau marble presentasi dan video mungkin ukuranya akan 120 inch lukisan sekitaran 16-20inc",
     "position": [0, 0, 0],
     "rotation": [0, 0, 0]
+  },
+  {
+    "id": 6,
+    "title": "The Penitent Magdalene",
+    "artist": "Ryujin",
+    "medium":"digital painting",
+    "year": "20 October 1957",
+    "imageUrl": "/paintings/Painting03.webp",
+    "modelUrl": "/models/COBA.glb",
+    "description": "For drawing and painting pieces will be simple frame mountVideo akan nilis tanggal 27 Juli 3D diharapkan selesai sekitar 8 Agustus 2025 Fokus detail di molding sama seeling aja detail tembok dibikin polos aja galery room material untuk dinding menggunakan concrete finish texture dan lantai bisa menggunakan wood atau marble presentasi dan video mungkin ukuranya akan 120 inch lukisan sekitaran 16-20inc",
+    "position": [0, 0, 0],
+    "rotation": [0, 0, 0]
   }
 ]
